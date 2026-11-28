@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap">
 <style>
-  /* Layout: phones and small tablets use one centered column (logo, approval card, details). From 860px wide the page splits in two columns: logo and approval on the left, event details on the right. */
+  /* Layout: always one vertical column (logo, approval card, details). On phones it spans the full width and fills the whole screen height; on larger screens the column stays centered. */
   :root {
     --ground: #3d080b;
     --ground-deep: #260507;
@@ -51,12 +51,19 @@
 
   main {
     width: 100%;
-    max-width: 560px;
+    max-width: 640px;
     margin-inline: auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
     grid-template-areas: "brand" "approval" "event" "footer";
-    gap: 22px;
+    gap: 20px;
+    min-height: calc(100vh - 68px);
+    min-height: calc(100dvh - 68px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+  @media (max-width: 700px) {
+    main { max-width: none; }
+    .brand img { width: min(100%, 440px); }
   }
   .brand { grid-area: brand; }
   .approval { grid-area: approval; }
@@ -160,13 +167,15 @@
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
+  .event dl { flex: 1; display: flex; flex-direction: column; }
   .row {
+    flex: 1 1 auto;
     display: grid;
     grid-template-columns: 7.5rem minmax(0, 1fr);
     gap: 14px;
     padding: 14px 0;
     border-top: 1px solid rgba(255, 255, 255, 0.16);
-    align-items: baseline;
+    align-items: center;
   }
   .row dt {
     margin: 0;
@@ -220,31 +229,12 @@
     .event { padding: 14px 14px 2px; }
   }
 
-  /* Tablets in landscape, laptops and desktops: two columns */
-  @media (min-width: 860px) {
-    body { padding-block: 44px 56px; }
-    main {
-      max-width: 1040px;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas:
-        "brand event"
-        "approval event"
-        "footer footer";
-      column-gap: 40px;
-      row-gap: 24px;
-      align-items: start;
-    }
-    .event { align-self: stretch; padding: 24px 26px 8px; }
-    .event h2 { font-size: 17px; margin-bottom: 14px; }
-    .brand img { width: min(100%, 460px); }
-  }
-
   /* Large screens and TVs */
   @media (min-width: 1360px) {
     body { font-size: 17px; }
-    main { max-width: 1240px; column-gap: 56px; }
+    main { max-width: 760px; }
     .brand .org { font-size: 14px; }
-    .brand img { width: min(100%, 540px); }
+    .brand img { width: min(100%, 520px); }
     .approval h1 { font-size: 34px; }
     .approval .lead { font-size: 16px; }
     .valid-for { font-size: 14px; }
